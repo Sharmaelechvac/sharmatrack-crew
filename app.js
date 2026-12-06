@@ -47,6 +47,34 @@
     { en: "Range, dryer & water heater — final connections", es: "Estufa, secadora y calentador de agua — conexiones finales", pt: "Fogão, secadora e aquecedor de água — conexões finais" },
     { en: "Final walkthrough — plates on, covers clean", es: "Recorrido final — placas puestas, tapas limpias", pt: "Vistoria final — espelhos colocados, tampas limpas" }
   ];
+  /* HVAC Rough captions — free-photo gallery (same pattern as Electrical
+     Rough-in): photos keyed by exact caption or the "HVAC ROUGH · " prefix.
+     List shared with the EXJ app (one fleet checklist). */
+  var HROUGH = [
+    { en: "Duct trunk line", es: "Ducto principal (trunk)", pt: "Duto principal (tronco)" },
+    { en: "Duct branches & boots", es: "Ramales de ducto y botas", pt: "Ramais de duto e botas" },
+    { en: "Return air run & box", es: "Retorno de aire y caja", pt: "Retorno de ar e caixa" },
+    { en: "Supply boots at ceilings", es: "Botas de suministro en los techos", pt: "Botas de insuflamento nos tetos" },
+    { en: "Line set run — wide shot", es: "Tendido de líneas de refrigerante — foto general", pt: "Passagem das linhas de refrigerante — foto geral" },
+    { en: "Condensate drain run", es: "Tendido del drenaje de condensado", pt: "Passagem do dreno de condensado" }
+  ];
+
+  /* HVAC Trim captions — 12-caption checklist (condenser, thermostat,
+     startup), shared with the EXJ app. Cards are htcap-0..11. */
+  var HTRIM = [
+    { en: "Air handler set in place", es: "Manejadora de aire instalada en su sitio", pt: "Unidade interna instalada no lugar" },
+    { en: "Condenser pad set", es: "Base del condensador instalada", pt: "Base do condensador instalada" },
+    { en: "Condenser set & leveled", es: "Condensador instalado y nivelado", pt: "Condensador instalado e nivelado" },
+    { en: "Lines welded at machine & wall", es: "Líneas soldadas en la máquina y la pared", pt: "Linhas soldadas na máquina e na parede" },
+    { en: "Machine matched with Manual J", es: "Máquina verificada contra el Manual J", pt: "Máquina conferida com o Manual J" },
+    { en: "Disconnect & whip at condenser", es: "Desconectador y whip en el condensador", pt: "Seccionadora e chicote no condensador" },
+    { en: "Thermostat installed", es: "Termostato instalado", pt: "Termostato instalado" },
+    { en: "Float switch installed", es: "Interruptor de flotador instalado", pt: "Interruptor de boia instalado" },
+    { en: "Condensate drain finished at exterior", es: "Drenaje de condensado terminado en el exterior", pt: "Dreno de condensado terminado no exterior" },
+    { en: "Grilles & registers installed", es: "Rejillas y registros instalados", pt: "Grelhas e registros instalados" },
+    { en: "Filter installed", es: "Filtro instalado", pt: "Filtro instalado" },
+    { en: "Start-Up — system running, wide shot", es: "Arranque (Start-Up) — sistema funcionando, foto general", pt: "Partida (Start-Up) — sistema funcionando, foto geral" }
+  ];
   var SWITCH_DEF_IDX = 5; // "Switch box neatness throughout home" in ROUGH
 
   var UI = {
@@ -61,8 +89,8 @@
         "Videos: 15 seconds max. Never post prices here."
       ],
       prints: "PRINTS", printSet: "Electrical Set v13v", printMaster: "Master Plans", printInstr: "Printable instructions",
-      roughIn: "Electrical Rough-in", trimIn: "Electrical Trim", done16: "of 16 done", done12: "of 12 done",
-      tabRough: "Electrical Rough-in", tabTrim: "Electrical Trim",
+      roughIn: "Electrical Rough-in", trimIn: "Electrical Trim", hroughIn: "HVAC Rough-in", htrimIn: "HVAC Machine & Trims Install", done16: "of 16 done", done12: "of 12 done",
+      tabRough: "Electrical Rough-in", tabTrim: "Electrical Trim", tabHRough: "HVAC Rough", tabHTrim: "Machine & Trims", tradeElec: "Electric", tradeHvac: "HVAC",
       needsPhoto: "Needs photo", camera: "Camera", gallery: "Gallery",
       otherPhotos: "OTHER PHOTOS — ELECTRICAL", otherSub: "Anything that doesn't fit a caption above.", videoRule: "Videos: 15 seconds max",
       yourName: "Your name", otherCamera: "Other camera", otherGallery: "Other gallery",
@@ -87,8 +115,8 @@
         "Videos: máximo 15 segundos. Nunca pongas precios aquí."
       ],
       prints: "PLANOS", printSet: "Juego eléctrico v13v", printMaster: "Planos maestros", printInstr: "Instrucciones imprimibles",
-      roughIn: "Instalación eléctrica preliminar", trimIn: "Acabado eléctrico", done16: "de 16 listos", done12: "de 12 listos",
-      tabRough: "Preliminar eléctrico", tabTrim: "Acabado eléctrico",
+      roughIn: "Instalación eléctrica preliminar", trimIn: "Acabado eléctrico", hroughIn: "Instalación HVAC preliminar", htrimIn: "Instalación de máquina y remates HVAC", done16: "de 16 listos", done12: "de 12 listos",
+      tabRough: "Preliminar eléctrico", tabTrim: "Acabado eléctrico", tabHRough: "HVAC Preliminar", tabHTrim: "Máquina y Remates", tradeElec: "Eléctrico", tradeHvac: "HVAC",
       needsPhoto: "Falta foto", camera: "Cámara", gallery: "Galería",
       otherPhotos: "OTRAS FOTOS — ELECTRICIDAD", otherSub: "Lo que no encaje en un título de arriba.", videoRule: "Videos: máximo 15 segundos",
       yourName: "Tu nombre", otherCamera: "Otra cámara", otherGallery: "Otra galería",
@@ -113,8 +141,8 @@
         "Vídeos: no máximo 15 segundos. Nunca poste preços aqui."
       ],
       prints: "PLANTAS", printSet: "Jogo elétrico v13v", printMaster: "Plantas mestras", printInstr: "Instruções imprimíveis",
-      roughIn: "Instalação elétrica bruta", trimIn: "Acabamento elétrico", done16: "de 16 prontos", done12: "de 12 prontos",
-      tabRough: "Bruto elétrico", tabTrim: "Acabamento elétrico",
+      roughIn: "Instalação elétrica bruta", trimIn: "Acabamento elétrico", hroughIn: "Instalação HVAC bruta", htrimIn: "Instalação da máquina e acabamentos HVAC", done16: "de 16 prontos", done12: "de 12 prontos",
+      tabRough: "Bruto elétrico", tabTrim: "Acabamento elétrico", tabHRough: "HVAC Bruto", tabHTrim: "Máquina e Acabamentos", tradeElec: "Elétrica", tradeHvac: "HVAC",
       needsPhoto: "Falta foto", camera: "Câmera", gallery: "Galeria",
       otherPhotos: "OUTRAS FOTOS — ELÉTRICA", otherSub: "Qualquer coisa que não caiba numa legenda acima.", videoRule: "Vídeos: no máximo 15 segundos",
       yourName: "Seu nome", otherCamera: "Outra câmera", otherGallery: "Outra galeria",
@@ -135,16 +163,25 @@
   var JOB = window.JOB_PAGE || {};
   var lang = localStorage.getItem("crew-lang") || "en";
   if (!UI[lang]) lang = "en";
+  var trade = localStorage.getItem("crew-trade-" + JOB.id) || "elec";
+  if (trade !== "hvac") trade = "elec";
   var phase = localStorage.getItem("crew-phase-" + JOB.id) || "rough";
-  if (phase !== "trim") phase = "rough";
+  if (["rough", "trim", "hrough", "htrim"].indexOf(phase) < 0) phase = "rough";
+  if (phase === "hrough" || phase === "htrim") trade = "hvac";
+  else if (trade === "hvac") phase = "hrough";
   var photos = []; // metadata records from GET /api/photos?job=<id>
   var seeds = [];  // migrated photos shipped with the site (seed-photos.json); display-only, never uploaded or deleted
   var jobMeta = {}; // record from GET /api/jobmeta?job=<id>
 
   function t() { return UI[lang]; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function listFor(p) { return p === "trim" ? TRIM : ROUGH; }
-  function prefixFor(p) { return p === "trim" ? "tcap-" : "cap-"; }
+  function listFor(p) { return p === "trim" ? TRIM : p === "htrim" ? HTRIM : p === "hrough" ? HROUGH : ROUGH; }
+  function prefixFor(p) { return p === "trim" ? "tcap-" : p === "htrim" ? "htcap-" : "cap-"; }
+  /* Free-photo phases (rough, hrough): uploads carry a typed caption stored
+     with the phase's prefix; gallery membership = prefix match or an exact
+     caption-list match for that phase. */
+  var FREE_PREFIX = { rough: "ROUGH \u00b7 ", hrough: "HVAC ROUGH \u00b7 " };
+  function freePrefix(p) { return FREE_PREFIX[p] || "ROUGH \u00b7 "; }
 
   /* ---------- Photo backend: the real crew worker (Steve's review,
      2026-11-19). Same endpoints + payload as always; the GitHub Pages copy
@@ -323,7 +360,7 @@
     var name = getName();
     if (!fileList || !fileList.length) return;
     var files = Array.prototype.slice.call(fileList);
-    var caption = freeCaption != null ? "ROUGH \u00b7 " + (String(freeCaption).trim() || "Photo") : captionIdx == null ? "Other photos" : listFor(phaseName)[captionIdx].en;
+    var caption = freeCaption != null ? freePrefix(phaseName) + (String(freeCaption).trim() || "Photo") : captionIdx == null ? "Other photos" : listFor(phaseName)[captionIdx].en;
     setNote(t().uploading);
     getPosition().then(function (pos) {
       var chain = Promise.resolve();
@@ -479,18 +516,19 @@
     return '<span class="wm"><img class="wm-logo" src="../logo-wm.png" alt="">' +
       '<span class="wm-info">' + lines.map(esc).join("<br>") + '</span></span>';
   }
-  function isFreePhoto(p) {
+  function isFreePhoto(phaseName, p) {
     if (!p || !p.caption) return false;
-    if (p.caption.indexOf("ROUGH \u00b7 ") === 0) return true;
-    return ROUGH.some(function (c) { return p.caption === c.en; });
+    if (p.caption.indexOf(freePrefix(phaseName)) === 0) return true;
+    return listFor(phaseName).some(function (c) { return p.caption === c.en; });
   }
-  function freeTilesHtml(rows) {
+  function freeTilesHtml(rows, phaseName) {
     if (!rows.length) return "";
+    var pre = freePrefix(phaseName);
     var html = '<div class="tiles">';
     rows.forEach(function (p) {
       var u = esc(fileUrl(p));
       var isVideo = /\.(mp4|mov|webm|m4v)$/i.test(p.key || p.url || "") || (p.content_type || "").indexOf("video") === 0;
-      var capText = p.caption.indexOf("ROUGH \u00b7 ") === 0 ? p.caption.slice(8) : p.caption;
+      var capText = p.caption.indexOf(pre) === 0 ? p.caption.slice(pre.length) : p.caption;
       var parts = [];
       if (p.uploader) parts.push(esc(p.uploader));
       if (p.taken_at) parts.push(esc(new Date(p.taken_at).toLocaleString()));
@@ -517,21 +555,29 @@
   }
   function renderPhotos() {
     var merged = allPhotos();
-    var roughRows = merged.filter(isFreePhoto);
+    var roughRows = merged.filter(function (p) { return isFreePhoto("rough", p); });
     var roughTilesEl = document.getElementById("rough-tiles");
-    if (roughTilesEl) roughTilesEl.innerHTML = freeTilesHtml(roughRows);
+    if (roughTilesEl) roughTilesEl.innerHTML = freeTilesHtml(roughRows, "rough");
     var roughDone = roughRows.length;
     var trimDone = renderList("trim", merged);
+    var hroughRows = merged.filter(function (p) { return isFreePhoto("hrough", p); });
+    var hroughTilesEl = document.getElementById("hrough-tiles");
+    if (hroughTilesEl) hroughTilesEl.innerHTML = freeTilesHtml(hroughRows, "hrough");
+    var hroughDone = hroughRows.length;
+    var htrimDone = renderList("htrim", merged);
     // Other photos — one shared section under both tabs
     var other = document.getElementById("other-tiles");
     if (other) other.innerHTML = tilesFor(null, null);
     // Section headings carry each phase's own count
     var rd = document.getElementById("rough-done"); if (rd) rd.textContent = roughDone + " " + t().photosWord;
     var td = document.getElementById("trim-done"); if (td) td.textContent = trimDone + " " + t().done12;
+    var hd = document.getElementById("hrough-done"); if (hd) hd.textContent = hroughDone + " " + t().photosWord;
+    var hd2 = document.getElementById("htrim-done"); if (hd2) hd2.textContent = htrimDone + " " + t().done12;
     // Ring + job bar reflect the ACTIVE phase
-    var done = phase === "trim" ? trimDone : roughDone;
+    var isFree = phase === "rough" || phase === "hrough";
+    var done = phase === "trim" ? trimDone : phase === "htrim" ? htrimDone : phase === "hrough" ? hroughDone : roughDone;
     var total = listFor(phase).length;
-    if (phase === "rough") total = roughDone || 1;
+    if (isFree) total = done || 1;
     var pct = total ? done / total : 0;
     var ring = document.getElementById("ring-fg");
     if (ring) {
@@ -540,17 +586,23 @@
       ring.style.strokeDashoffset = C * (1 - pct);
     }
     var label = done + "/" + total;
-    if (phase === "rough") label = String(roughDone);
+    if (isFree) label = String(done);
     var num = document.getElementById("ring-num"); if (num) num.textContent = label;
     var jbn = document.getElementById("jobbar-num"); if (jbn) jbn.textContent = label;
     var sub = document.getElementById("ring-sub");
-    if (sub) sub.textContent = phase === "rough" ? done + " " + t().photosWord : done + " " + (phase === "trim" ? t().captions12 : t().captions16);
+    if (sub) sub.textContent = isFree ? done + " " + t().photosWord : done + " " + (phase === "trim" || phase === "htrim" ? t().captions12 : t().captions16);
   }
   function applyPhase() {
-    var r = document.getElementById("phase-rough");
-    var tr = document.getElementById("phase-trim");
-    if (r) r.hidden = phase !== "rough";
-    if (tr) tr.hidden = phase !== "trim";
+    var secs = { rough: "phase-rough", trim: "phase-trim", hrough: "phase-hrough", htrim: "phase-htrim" };
+    Object.keys(secs).forEach(function (k) {
+      var el = document.getElementById(secs[k]);
+      if (el) el.hidden = phase !== k;
+    });
+    var te = document.getElementById("tabs-elec"); if (te) { te.hidden = trade !== "elec"; te.style.display = trade === "elec" ? "" : "none"; }
+    var th = document.getElementById("tabs-hvac"); if (th) { th.hidden = trade !== "hvac"; th.style.display = trade === "hvac" ? "" : "none"; }
+    document.querySelectorAll(".tradeswitch button").forEach(function (b) {
+      b.classList.toggle("on", b.getAttribute("data-trade") === trade);
+    });
     document.querySelectorAll(".phasetabs button").forEach(function (b) {
       b.classList.toggle("on", b.getAttribute("data-phase") === phase);
     });
@@ -560,6 +612,10 @@
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var k = el.getAttribute("data-i18n");
       if (UI[lang][k] != null && typeof UI[lang][k] === "string") el.textContent = UI[lang][k];
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n-ph");
+      if (UI[lang][k] != null && typeof UI[lang][k] === "string") el.placeholder = UI[lang][k];
     });
     document.querySelectorAll("[data-step]").forEach(function (el) {
       el.textContent = t().steps[Number(el.getAttribute("data-step"))];
@@ -572,6 +628,10 @@
     });
     document.querySelectorAll("#phase-trim .capcard .cap").forEach(function (el, i) {
       if (TRIM[i]) el.textContent = TRIM[i][lang];
+    });
+    document.querySelectorAll("#phase-htrim .capcard .cap").forEach(function (el) {
+      var _c = el.closest(".capcard"); var _m = _c && /(\d+)$/.exec(_c.id); var _i = _m ? Number(_m[1]) : 0;
+      if (HTRIM[_i]) el.textContent = HTRIM[_i][lang];
     });
     var def = document.getElementById("switch-def");
     if (def && ROUGH[SWITCH_DEF_IDX].def) def.textContent = ROUGH[SWITCH_DEF_IDX].def[lang];
@@ -590,10 +650,22 @@
       renderText();
     });
   });
+  document.querySelectorAll(".tradeswitch button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      trade = b.getAttribute("data-trade") === "hvac" ? "hvac" : "elec";
+      phase = trade === "hvac" ? "hrough" : "rough";
+      localStorage.setItem("crew-trade-" + JOB.id, trade);
+      localStorage.setItem("crew-phase-" + JOB.id, phase);
+      applyPhase();
+    });
+  });
   document.querySelectorAll(".phasetabs button").forEach(function (b) {
     b.addEventListener("click", function () {
-      phase = b.getAttribute("data-phase") === "trim" ? "trim" : "rough";
+      phase = b.getAttribute("data-phase");
+      if (["rough", "trim", "hrough", "htrim"].indexOf(phase) < 0) phase = "rough";
+      trade = (phase === "hrough" || phase === "htrim") ? "hvac" : "elec";
       localStorage.setItem("crew-phase-" + JOB.id, phase);
+      localStorage.setItem("crew-trade-" + JOB.id, trade);
       applyPhase();
     });
   });
@@ -604,6 +676,11 @@
         var fc = document.getElementById("rough-caption");
         handleFiles(inp.files, "rough", null, fc ? fc.value : "");
         if (fc) fc.value = "";
+      }
+      else if (idx === "hroughfree") {
+        var hc = document.getElementById("hrough-caption");
+        handleFiles(inp.files, "hrough", null, hc ? hc.value : "");
+        if (hc) hc.value = "";
       }
       else if (idx === "other") handleFiles(inp.files, null, null);
       else handleFiles(inp.files, inp.getAttribute("data-phase") || "rough", Number(idx));

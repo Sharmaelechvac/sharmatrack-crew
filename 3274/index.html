@@ -315,9 +315,17 @@
       <div class="upnote" id="jm-note"></div>
     </form>
   </div>
-  <div class="phasetabs" role="tablist">
+  <div class="tradeswitch" role="tablist" aria-label="Trade">
+    <button type="button" data-trade="elec" class="on"><img class="trade-ic" src="../icon-elec.png" alt=""><span data-i18n="tradeElec">Electric</span></button>
+    <button type="button" data-trade="hvac"><img class="trade-ic" src="../icon-hvac.png" alt=""><span data-i18n="tradeHvac">HVAC</span></button>
+  </div>
+  <div class="phasetabs" id="tabs-elec" role="tablist">
     <button type="button" data-phase="rough" class="on" data-i18n="tabRough">Electrical Rough-in</button>
     <button type="button" data-phase="trim" data-i18n="tabTrim">Electrical Trim</button>
+  </div>
+  <div class="phasetabs" id="tabs-hvac" role="tablist" hidden>
+    <button type="button" data-phase="hrough" data-i18n="tabHRough">HVAC Rough</button>
+    <button type="button" data-phase="htrim" data-i18n="tabHTrim">Machine &amp; Trims</button>
   </div>
   <div class="section" id="phase-rough">
     <h2><span data-i18n="roughIn">Electrical Rough-in</span> — <span id="rough-done">0 photos</span></h2>
@@ -418,6 +426,105 @@
     </div>
   </div>
   </div>
+  <div class="section" id="phase-hrough" hidden>
+    <h2><span data-i18n="hroughIn">HVAC Rough-in</span> — <span id="hrough-done">0 photos</span></h2>
+    <div id="hrough-tiles"></div>
+    <div class="freecap">
+      <input type="text" id="hrough-caption" data-i18n-ph="tugCapPh" placeholder="Write a caption for the photo(s)" autocomplete="off">
+      <div class="btns">
+        <label class="cam"><span data-i18n="camera">Camera</span><input type="file" accept="image/*,video/*" capture="environment" data-caption="hroughfree"></label>
+        <label class="gal"><span data-i18n="gallery">Gallery</span><input type="file" accept="image/*,video/*" multiple data-caption="hroughfree"></label>
+      </div>
+    </div>
+  </div>
+  <div class="section" id="phase-htrim" hidden>
+    <h2><span data-i18n="htrimIn">HVAC Machine &amp; Trims Install</span> — <span id="htrim-done">0 of 12 done</span></h2>
+
+  <div class="capcard" id="htcap-0">
+    <div class="top"><span class="cap">Air handler set in place</span><span class="status">Needs photo</span></div>
+    <div class="btns">
+      <label class="cam"><span data-i18n="camera">Camera</span><input type="file" accept="image/*,video/*" capture="environment" data-caption="0" data-phase="htrim"></label>
+      <label class="gal"><span data-i18n="gallery">Gallery</span><input type="file" accept="image/*,video/*" multiple data-caption="0" data-phase="htrim"></label>
+    </div>
+  </div>
+  <div class="capcard" id="htcap-1">
+    <div class="top"><span class="cap">Condenser pad set</span><span class="status">Needs photo</span></div>
+    <div class="btns">
+      <label class="cam"><span data-i18n="camera">Camera</span><input type="file" accept="image/*,video/*" capture="environment" data-caption="1" data-phase="htrim"></label>
+      <label class="gal"><span data-i18n="gallery">Gallery</span><input type="file" accept="image/*,video/*" multiple data-caption="1" data-phase="htrim"></label>
+    </div>
+  </div>
+  <div class="capcard" id="htcap-2">
+    <div class="top"><span class="cap">Condenser set &amp; leveled</span><span class="status">Needs photo</span></div>
+    <div class="btns">
+      <label class="cam"><span data-i18n="camera">Camera</span><input type="file" accept="image/*,video/*" capture="environment" data-caption="2" data-phase="htrim"></label>
+      <label class="gal"><span data-i18n="gallery">Gallery</span><input type="file" accept="image/*,video/*" multiple data-caption="2" data-phase="htrim"></label>
+    </div>
+  </div>
+  <div class="capcard" id="htcap-3">
+    <div class="top"><span class="cap">Lines welded at machine &amp; wall</span><span class="status">Needs photo</span></div>
+    <div class="btns">
+      <label class="cam"><span data-i18n="camera">Camera</span><input type="file" accept="image/*,video/*" capture="environment" data-caption="3" data-phase="htrim"></label>
+      <label class="gal"><span data-i18n="gallery">Gallery</span><input type="file" accept="image/*,video/*" multiple data-caption="3" data-phase="htrim"></label>
+    </div>
+  </div>
+  <div class="capcard" id="htcap-4">
+    <div class="top"><span class="cap">Machine matched with Manual J</span><span class="status">Needs photo</span></div>
+    <div class="btns">
+      <label class="cam"><span data-i18n="camera">Camera</span><input type="file" accept="image/*,video/*" capture="environment" data-caption="4" data-phase="htrim"></label>
+      <label class="gal"><span data-i18n="gallery">Gallery</span><input type="file" accept="image/*,video/*" multiple data-caption="4" data-phase="htrim"></label>
+    </div>
+  </div>
+  <div class="capcard" id="htcap-5">
+    <div class="top"><span class="cap">Disconnect &amp; whip at condenser</span><span class="status">Needs photo</span></div>
+    <div class="btns">
+      <label class="cam"><span data-i18n="camera">Camera</span><input type="file" accept="image/*,video/*" capture="environment" data-caption="5" data-phase="htrim"></label>
+      <label class="gal"><span data-i18n="gallery">Gallery</span><input type="file" accept="image/*,video/*" multiple data-caption="5" data-phase="htrim"></label>
+    </div>
+  </div>
+  <div class="capcard" id="htcap-6">
+    <div class="top"><span class="cap">Thermostat installed</span><span class="status">Needs photo</span></div>
+    <div class="btns">
+      <label class="cam"><span data-i18n="camera">Camera</span><input type="file" accept="image/*,video/*" capture="environment" data-caption="6" data-phase="htrim"></label>
+      <label class="gal"><span data-i18n="gallery">Gallery</span><input type="file" accept="image/*,video/*" multiple data-caption="6" data-phase="htrim"></label>
+    </div>
+  </div>
+  <div class="capcard" id="htcap-7">
+    <div class="top"><span class="cap">Float switch installed</span><span class="status">Needs photo</span></div>
+    <div class="btns">
+      <label class="cam"><span data-i18n="camera">Camera</span><input type="file" accept="image/*,video/*" capture="environment" data-caption="7" data-phase="htrim"></label>
+      <label class="gal"><span data-i18n="gallery">Gallery</span><input type="file" accept="image/*,video/*" multiple data-caption="7" data-phase="htrim"></label>
+    </div>
+  </div>
+  <div class="capcard" id="htcap-8">
+    <div class="top"><span class="cap">Condensate drain finished at exterior</span><span class="status">Needs photo</span></div>
+    <div class="btns">
+      <label class="cam"><span data-i18n="camera">Camera</span><input type="file" accept="image/*,video/*" capture="environment" data-caption="8" data-phase="htrim"></label>
+      <label class="gal"><span data-i18n="gallery">Gallery</span><input type="file" accept="image/*,video/*" multiple data-caption="8" data-phase="htrim"></label>
+    </div>
+  </div>
+  <div class="capcard" id="htcap-9">
+    <div class="top"><span class="cap">Grilles &amp; registers installed</span><span class="status">Needs photo</span></div>
+    <div class="btns">
+      <label class="cam"><span data-i18n="camera">Camera</span><input type="file" accept="image/*,video/*" capture="environment" data-caption="9" data-phase="htrim"></label>
+      <label class="gal"><span data-i18n="gallery">Gallery</span><input type="file" accept="image/*,video/*" multiple data-caption="9" data-phase="htrim"></label>
+    </div>
+  </div>
+  <div class="capcard" id="htcap-10">
+    <div class="top"><span class="cap">Filter installed</span><span class="status">Needs photo</span></div>
+    <div class="btns">
+      <label class="cam"><span data-i18n="camera">Camera</span><input type="file" accept="image/*,video/*" capture="environment" data-caption="10" data-phase="htrim"></label>
+      <label class="gal"><span data-i18n="gallery">Gallery</span><input type="file" accept="image/*,video/*" multiple data-caption="10" data-phase="htrim"></label>
+    </div>
+  </div>
+  <div class="capcard" id="htcap-11">
+    <div class="top"><span class="cap">Start-Up — system running, wide shot</span><span class="status">Needs photo</span></div>
+    <div class="btns">
+      <label class="cam"><span data-i18n="camera">Camera</span><input type="file" accept="image/*,video/*" capture="environment" data-caption="11" data-phase="htrim"></label>
+      <label class="gal"><span data-i18n="gallery">Gallery</span><input type="file" accept="image/*,video/*" multiple data-caption="11" data-phase="htrim"></label>
+    </div>
+  </div>
+  </div>
   <div class="section">
     <h2 data-i18n="otherPhotos">OTHER PHOTOS — ELECTRICAL</h2>
     <p><span data-i18n="otherSub">Anything that doesn't fit a caption above.</span><br>
@@ -432,6 +539,6 @@
   <label class="ogal"><span data-i18n="otherGallery">Other gallery</span><input type="file" accept="image/*,video/*" multiple data-caption="other"></label>
 </div></div>
 <script>window.JOB_PAGE = { id: "3274", address: "3274 W Eunice Dr, Dunnellon, FL" };</script>
-<script src="../app.js?v=13"></script>
+<script src="../app.js?v=14"></script>
 <script src="../sk-init.js?v=2" defer></script>
 </body></html>
