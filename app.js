@@ -495,10 +495,20 @@
   }
   function builderName() {
     var chip = document.querySelector(".builder-chip span");
-    if (!chip) return "";
-    var txt = chip.textContent || "";
-    var i = txt.indexOf(":");
-    return (i >= 0 ? txt.slice(i + 1) : txt).trim();
+    if (chip) {
+      var txt = chip.textContent || "";
+      var i = txt.indexOf(":");
+      return (i >= 0 ? txt.slice(i + 1) : txt).trim();
+    }
+    var dts = document.querySelectorAll(".hp-facts dt");
+    for (var k = 0; k < dts.length; k++) {
+      if ((dts[k].textContent || "").trim() === "Builder / GC") {
+        var row = dts[k].parentNode;
+        var dd = row ? row.querySelector("dd") : null;
+        if (dd) return (dd.textContent || "").trim();
+      }
+    }
+    return "";
   }
   function photoDateLine(p) {
     if (!p.taken_at) return "";
